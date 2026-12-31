@@ -1,0 +1,20 @@
+product_key,product_name,category,supplier
+1,Maize meal 10 kg,Dry goods,Supplier 4
+2,Rice 10 kg,Dry goods,Supplier 4
+3,Cake flour 10 kg,Dry goods,Supplier 2
+4,Sugar 10 kg,Dry goods,Supplier 6
+5,Baked beans 410 g,Canned food,Supplier 5
+6,Pilchards 400 g,Canned food,Supplier 2
+7,Chopped tomato 410 g,Canned food,Supplier 4
+8,Cola 2 L,Beverages,Supplier 5
+9,Orange juice 1 L,Beverages,Supplier 2
+10,Still water 500 ml,Beverages,Supplier 6
+11,Potato chips 120 g,Snacks,Supplier 2
+12,Biscuits 200 g,Snacks,Supplier 4
+13,Peanuts 100 g,Snacks,Supplier 6
+14,Dishwashing liquid 750 ml,Cleaning,Supplier 4
+15,Washing powder 2 kg,Cleaning,Supplier 1
+16,Bleach 750 ml,Cleaning,Supplier 4
+17,Bath soap 175 g,Toiletries,Supplier 4
+18,Toothpaste 100 ml,Toiletries,Supplier 2
+19,Toilet paper 9 rolls,Toiletries,Supplier 1

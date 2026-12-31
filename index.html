@@ -51,7 +51,7 @@ p{margin:0;max-width:66ch}a{color:var(--line);text-underline-offset:3px}
 .sec{padding-block:clamp(40px,5.5vw,76px)}
 .tint{background:var(--panel)}
 .sec h2+p{margin-top:10px;color:var(--soft)}.sec h2+p+p{margin-top:12px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:30px}
 .card{display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--rule);border-radius:10px;padding:26px;background:var(--bg)}
 .card>b{font-size:34px;font-weight:700;line-height:1.1}.card>b+span{font-size:15px;color:var(--soft);margin:4px 0 20px}
 .card h3{font-size:21px}.card p{margin-top:8px;color:var(--soft)}
@@ -80,11 +80,12 @@ p{margin:0;max-width:66ch}a{color:var(--line);text-underline-offset:3px}
 <div class="go2"><a class="btn go" href="#projects">View my projects</a><a class="btn" href="#about">About me</a></div></div>
 <div><h3>One dollar, in rand, since 1980</h3><div class="plot" id="c-long"></div><p class="cap">Monthly average to December 2026, from my rand tracker project.</p></div></div></section>
 
-<section class="sec in" id="s-projects"><h2>Projects</h2><p>Three case studies, each with the data, the queries and what I would recommend.</p>
+<section class="sec in" id="s-projects"><h2>Projects</h2><p>Four case studies, each with the data, the queries and what I would recommend.</p>
 <div class="cards">
 <article class="card"><b>1,960</b><span>clean shipments from 2,040 raw rows</span><h3>Wholesale freight pipeline</h3><p>Turns messy shipment files into a report on which delivery routes make money and which run late.</p><ul class="tags"><li>SQL</li><li>Python</li><li>DuckDB</li><li>pytest</li><li>Star schema</li></ul><a class="btn" href="#freight">View freight case study</a></article>
 <article class="card"><b>11,780</b><span>daily rates loaded, with no duplicates</span><h3>Rand tracker</h3><p>Downloads daily exchange rates, loads only what is new, and keeps a monthly table up to date.</p><ul class="tags"><li>SQL</li><li>Python</li><li>DuckDB</li><li>GitHub Actions</li><li>pytest</li></ul><a class="btn" href="#rand">View rand case study</a></article>
 <article class="card"><b>29% less</b><span>electricity used per person than in 2007</span><h3>South Africa’s electricity</h3><p>An analysis of how the country’s power supply and demand have changed since 2000.</p><ul class="tags"><li>Python</li><li>pandas</li><li>Matplotlib</li><li>Jupyter</li></ul><a class="btn" href="#electricity">View electricity case study</a></article>
+<article class="card"><b>9 tables to 5</b><span>from normalised database to star schema</span><h3>Wholesale sales model</h3><p>Reshapes a normalised sales database for reporting, then uses it to run an interactive dashboard.</p><ul class="tags"><li>SQL</li><li>Data modelling</li><li>Star schema</li><li>DuckDB</li><li>Dashboard</li></ul><a class="btn" href="#sales">View sales model case study</a></article>
 </div></section>
 
 <section class="tint"><div class="sec in"><h2>How I approach a project</h2>
@@ -93,7 +94,7 @@ p{margin:0;max-width:66ch}a{color:var(--line);text-underline-offset:3px}
 <section class="sec in" id="s-tools"><h2>Tools and skills</h2><p>What I work with, and where I have used it.</p>
 <ul class="tools">
 <li><h3>Databases and SQL</h3><div><ul class="tags"><li>SQL</li><li>Oracle Database</li><li>PL/SQL</li><li>Oracle APEX</li><li>PostgreSQL</li><li>DuckDB</li><li>Stored procedures</li><li>Triggers</li><li>Relational design</li></ul><p>Used in: Freight database at ID Verification Systems, and the freight and rand projects</p></div></li>
-<li><h3>Data engineering</h3><div><ul class="tags"><li>Data modelling</li><li>Dimensional modelling</li><li>Star schema design</li><li>ETL and ELT</li><li>Data pipelines</li><li>Data ingestion</li><li>Data transformation</li><li>Data integration</li><li>Incremental loading</li><li>Data quality checks</li><li>Medallion architecture</li><li>Azure Databricks</li></ul><p>Used in: ETL work at Sand Technologies, a Databricks practice workspace, and the freight and rand projects</p></div></li>
+<li><h3>Data engineering</h3><div><ul class="tags"><li>Data modelling</li><li>Dimensional modelling</li><li>Star schema design</li><li>ETL and ELT</li><li>Data pipelines</li><li>Data ingestion</li><li>Data transformation</li><li>Data integration</li><li>Incremental loading</li><li>Data quality checks</li><li>Medallion architecture</li><li>Azure Databricks</li></ul><p>Used in: ETL work at Sand Technologies, a Databricks practice workspace, and the freight, rand and sales model projects</p></div></li>
 <li><h3>Python and analysis</h3><div><ul class="tags"><li>Python</li><li>pandas</li><li>Matplotlib</li><li>Jupyter</li><li>Exploratory analysis</li><li>Predictive modelling</li><li>Data validation</li></ul><p>Used in: Predictive maintenance at Sand Technologies, and the electricity project</p></div></li>
 <li><h3>Business intelligence</h3><div><ul class="tags"><li>Power BI</li><li>Power BI data models</li><li>Dashboards</li><li>KPI reporting</li><li>Microsoft Excel</li></ul><p>Used in: Reporting at Kelnir Projects and Sand Technologies</p></div></li>
 <li><h3>Research and reporting</h3><div><ul class="tags"><li>Quantitative research</li><li>Qualitative research</li><li>Trend analysis</li><li>Data visualisation</li><li>Technical report writing</li><li>Documentation</li></ul><p>Used in: MSc and PhD research, and teaching at Wits</p></div></li>
@@ -249,6 +250,76 @@ change = 100 * (person[2025] / person[peak] - 1)
 <section class="tint"><div class="sec in duo"><div><h2>What it means</h2><p>Total demand fell 9% between 2007 and 2025 while the population grew 28%. Coal still carries the system, so the shift to solar and wind is real but far from finished.</p><p class="note">The data shows what changed, not why. Load shedding, prices, efficiency and slower industry could all play a part.</p></div><div><h2>What I would do next</h2><ul class="rec"><li>Add load shedding hours, to compare them with the fall in demand</li><li>Use hourly data to study the evening peak, which yearly totals hide</li><li>Compare South Africa with similar countries</li></ul></div></div></section>
 </div>
 
+<style>
+.erd{overflow-x:auto;margin-top:24px}
+.erd svg{display:block;width:100%;min-width:760px;height:auto}
+.erd text{font:13px ui-monospace,Consolas,monospace;fill:var(--ink)}
+.erd .t{font:700 14px Manrope,"Segoe UI",Arial,sans-serif;fill:#fff}
+.key{display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--mark);border:1px solid var(--two);vertical-align:-2px;margin-right:6px}
+.dash{border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-top:24px;background:var(--bg)}
+.dash header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;background:var(--navy);color:#fff;padding:14px 20px}
+.dash header h3{margin-right:auto}
+.dash label{display:flex;align-items:center;gap:8px;font-size:15px}
+.dash select{min-height:44px;padding:0 10px;border:1px solid #6f86b3;border-radius:6px;background:#0f2145;color:#fff;font:inherit;font-size:16px}
+.dash :focus-visible{outline-color:#8fc0ff}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-bottom:1px solid var(--rule)}
+.kpi div{padding:18px 20px}.kpi div+div{border-left:1px solid var(--rule)}
+.kpi dt{color:var(--soft);font-size:15px}.kpi dd{margin:2px 0 0;font-size:clamp(23px,2.8vw,32px);font-weight:700;line-height:1.2}
+.dash section{padding:20px}
+.dash h4{margin:0;font-size:16px;font-weight:700}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:1px solid var(--rule)}
+.trio .bars{margin-top:10px}.trio .bars li{grid-template-columns:104px minmax(0,1fr);font-size:15px;min-height:34px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+@media(max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}.pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi div:nth-child(3){border-left:0}.kpi div:nth-child(n+3){border-top:1px solid var(--rule)}.dash label{width:100%;justify-content:space-between}}
+</style>
+<div data-page="sales" hidden>
+<section class="pg"><div class="in"><h1>Wholesale sales model</h1><p>From a normalised database to a star schema, and then to a dashboard. Built with SQL, Python and DuckDB.</p><div class="go2"><a class="btn go" href="#sales" id="todash">Go to the dashboard</a><a class="btn" href="https://github.com/HlawuR/hlawur.github.io/tree/main/sales-model">View the code on GitHub</a></div></div></section>
+<section class="sec in"><h2>The problem</h2><p>A database that takes orders and a database that answers questions need different shapes. The first must store each fact once, so nothing gets out of step. The second must be quick and easy to query.</p>
+<p>This project builds both for a wholesale business, using sample data made up for it.</p>
+<ul class="qs"><li>Is the business growing, and is profit keeping up?</li><li>Which category is holding profit back?</li><li>Does the simpler model still give the right answer?</li></ul></section>
+<section class="tint"><div class="sec in"><h2>Step 1: the normalised database</h2><p>Nine tables in third normal form. A city name is stored once, so it can only be corrected in one place. Keys and checks refuse an order for an unknown customer or a quantity of zero.</p>
+<div class="erd scroll" id="e-norm" tabindex="0"></div><p class="note"><span class="key"></span>Tables that get folded into others in step 2. PK is the primary key, and FK points to another table.</p></div></section>
+<section class="sec in"><h2>Step 2: the star schema</h2><p>One fact table in the middle, with one row for each product on each order. Four dimensions around it describe the customer, product, sales rep and date.</p>
+<div class="erd scroll" id="e-star" tabindex="0"></div><p class="note"><span class="key"></span>Denormalised columns. They repeat on many rows, and in return a report needs fewer joins.</p></section>
+<section class="sec in" style="padding-top:0"><h2>The same question, asked of both</h2><p>Sales by province and category takes six joins in the first model and two in the second.</p>
+<div class="pair"><pre tabindex="0"><code>-- From the normalised tables: 6 joins
+SELECT p.province_name AS province,
+       ca.category_name AS category,
+       sum(l.quantity * l.unit_price) AS sales
+FROM normalised.order_line l
+JOIN normalised.customer_order o USING (order_id)
+JOIN normalised.customer c USING (customer_id)
+JOIN normalised.city ci USING (city_id)
+JOIN normalised.province p USING (province_id)
+JOIN normalised.product pr USING (product_id)
+JOIN normalised.category ca USING (category_id)
+GROUP BY 1, 2
+ORDER BY 1, 2;</code></pre><pre tabindex="0"><code>-- From the star schema: 2 joins
+SELECT c.province, p.category,
+       sum(f.sales) AS sales
+FROM star.fact_sales f
+JOIN star.dim_customer c USING (customer_key)
+JOIN star.dim_product p USING (product_key)
+GROUP BY 1, 2
+ORDER BY 1, 2;</code></pre></div></section>
+<section class="tint" id="s-dash"><div class="sec in"><h2>Step 3: the dashboard</h2><p>It reads only the star schema. Choose a year or a province, and everything updates. Sample data, in rand.</p>
+<div class="dash"><header><h3>Wholesale sales</h3><label>Year <select id="f-year"><option value="">Both years</option><option>2025</option><option>2026</option></select></label><label>Province <select id="f-prov"><option value="">All provinces</option></select></label></header>
+<dl class="kpi" id="kpi" aria-live="polite"></dl>
+<section><h4>Sales by month (R thousand)</h4><div class="plot" id="c-sales"></div></section>
+<section class="trio"><div><h4>Sales by category</h4><ul class="bars" id="b-cat"></ul></div><div><h4>Profit margin by category</h4><ul class="bars" id="b-mar"></ul></div><div><h4>Sales by province</h4><ul class="bars" id="b-prov"></ul></div></section></div></div></section>
+<section class="sec in"><h2>The answers</h2>
+<div class="ans"><div><h3>Is the business growing, and is profit keeping up?</h3><b>17% growth</b><p>Sales rose from R12.4 million in 2025 to R14.4 million in 2026. Profit rose only 8%, so it is not keeping up.</p></div><ul class="bars" id="b-grow"></ul></div>
+<div class="ans"><div><h3>Which category is holding profit back?</h3><b>Dry goods</b><p>Its margin fell from 15.0% to 9.3%, while every other category stayed level. It matters because dry goods is the biggest seller.</p></div><ul class="bars" id="b-dry"></ul></div>
+<div class="ans"><div><h3>Does the simpler model still give the right answer?</h3><b>Yes, exactly</b><p>The build compares both models every time it runs, and stops if a single total differs. All 4,329 order lines are in the fact table.</p></div><pre tabindex="0"><code>if rows(db, sql("question_normalised.sql")) != rows(db, sql("question_star.sql")):
+    raise ValueError("Sales by province and category do not match")
+lines, facts = (rows(db, f"SELECT count(*) FROM {t}")[0][0] for t in ("normalised.order_line", "star.fact_sales"))
+if lines != facts:
+    raise ValueError(f"Expected {lines} rows in fact_sales, found {facts}")</code></pre></div></section>
+<section class="tint"><div class="sec in"><h2>The data</h2><p>Compare the customer and product tables before and after, or look through the fact table.</p><div id="d-sales"></div></div></section>
+<section class="sec in duo"><div><h2>What I would recommend</h2><ul class="rec"><li><b>Review dry goods prices or suppliers.</b> Costs rose 12% in 2026 but prices only 5%. Getting back to a 15% margin needs prices about 7% higher.</li><li><b>Plan stock for December.</b> It was the biggest month in both years.</li></ul></div><div><h2>What I would do next</h2><ul class="rec"><li>Keep history when a customer moves city (a type 2 dimension)</li><li>Load only new orders each day</li><li>Add targets for each sales rep, to compare with actual sales</li></ul></div></section>
+</div>
+
 <div data-page="contact" hidden>
 <section class="pg"><div class="in"><h1>Let’s talk</h1><p>If you have a role, a project or a question about my work, I would be glad to hear from you.</p></div></section>
 <section class="sec in duo"><div><h2>Email</h2><p style="font-size:18px;margin:10px 0 18px;overflow-wrap:anywhere"><a href="mailto:hlawulekanirikhotso@gmail.com">hlawulekanirikhotso@gmail.com</a></p><button class="btn" id="copymail">Copy email address</button></div>
@@ -275,7 +346,7 @@ function show(){
   const want=location.hash.slice(1),name=want in jump?'home':pages.some(p=>p.dataset.page===want)?want:'home';
   pages.forEach(p=>p.hidden=p.dataset.page!==name);
   $('call').hidden=name==='contact';
-  const nav=want==='tools'?'tools':want==='projects'||['freight','rand','electricity'].includes(name)?'projects':name;
+  const nav=want==='tools'?'tools':want==='projects'||['freight','rand','electricity','sales'].includes(name)?'projects':name;
   document.querySelectorAll('.bar [data-n]').forEach(a=>a.dataset.n===nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(want in jump)$(jump[want]).scrollIntoView();else scrollTo(0,0);
 }
@@ -364,6 +435,60 @@ explorer('d-rand',[
   {name:'Monthly',key:'rand_monthly',note:'The final table: every month since January 1980.'},
   {name:'Daily, 2026',key:'rand_daily',note:'The daily rates for 2026. The project itself holds every day since 1980.'}]);
 explorer('d-power',[{name:'Yearly figures',key:'power',note:'The full table I analysed: South Africa, 2000 to 2025. Electricity columns are in TWh, and demand per person is in kWh.'}]);
+/* data model diagrams: [name, x, middle y, fields, folded table?], a * marks a denormalised column */
+function erd(id,W,H,tables,links,label){
+  const w=176,box={};
+  const draw=tables.map(([name,x,cy,fields,fold])=>{
+    const h=34+fields.length*21+8,y=cy-h/2;box[name]={x,y,h,cy};
+    return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="var(--bg)" stroke="${fold?'var(--two)':'var(--soft)'}"/>${fold?`<rect x="${x+1}" y="${y+30}" width="${w-2}" height="${h-31}" fill="var(--mark)"/>`:''}<path d="M${x} ${y+30}v-24q0-6 6-6h${w-12}q6 0 6 6v24z" fill="#1b3a73"/><text class="t" x="${x+10}" y="${y+20}">${name}</text>${fields.map((f,i)=>{const star=f[0]==='*',[n,k]=f.replace('*','').split(' '),ty=y+50+i*21;return `${star?`<rect x="${x+5}" y="${ty-14}" width="${w-10}" height="19" rx="3" fill="var(--mark)"/>`:''}<text x="${x+10}" y="${ty}">${n}</text>${k?`<text x="${x+w-10}" y="${ty}" text-anchor="end" font-weight="700">${k}</text>`:''}`}).join('')}</g>`}).join('');
+  const lines=links.map(([a,b])=>{const p=box[a],q=box[b];
+    if(p.x===q.x){const [u,d]=p.y<q.y?[p,q]:[q,p];return `M${u.x+w/2} ${u.y+u.h}V${d.y}`}
+    const [l,g]=p.x<q.x?[p,q]:[q,p],small=l.h<g.h?l:g;return `M${l.x+w} ${small.cy}H${g.x}`}).join('');
+  $(id).innerHTML=`<svg viewBox="-14 0 ${W+28} ${H}" role="img" aria-label="${label}"><path d="${lines}" fill="none" stroke="var(--line)" stroke-width="2"/>${draw}</svg>`;
+}
+erd('e-norm',1100,500,[
+ ['province',1,95,['province_id PK','province_name'],1],['city',232,95,['city_id PK','city_name','province_id FK'],1],['customer',463,95,['customer_id PK','customer_name','segment','city_id FK']],['category',923,75,['category_id PK','category_name'],1],
+ ['sales_rep',232,275,['rep_id PK','rep_name']],['customer_order',463,275,['order_id PK','order_date','customer_id FK','rep_id FK']],['order_line',693,275,['order_id PK','line_no PK','product_id FK','quantity','unit_price','unit_cost']],['product',923,255,['product_id PK','product_name','category_id FK','supplier_id FK']],
+ ['supplier',923,435,['supplier_id PK','supplier_name'],1]],
+ [['province','city'],['city','customer'],['customer','customer_order'],['sales_rep','customer_order'],['customer_order','order_line'],['order_line','product'],['category','product'],['product','supplier']],
+ 'Diagram of nine normalised tables. Province links to city, city to customer, customer and sales rep to order, order to order line, order line to product, and product to category and supplier.');
+erd('e-star',1100,330,[
+ ['dim_date',130,80,['date_key PK','year','quarter','month_number','month_name']],['dim_rep',130,265,['rep_key PK','rep_name']],
+ ['fact_sales',462,165,['order_id PK','line_no PK','date_key FK','customer_key FK','product_key FK','rep_key FK','quantity','sales','cost','profit']],
+ ['dim_customer',794,80,['customer_key PK','customer_name','segment','*city','*province']],['dim_product',794,250,['product_key PK','product_name','*category','*supplier']]],
+ [['dim_date','fact_sales'],['dim_rep','fact_sales'],['fact_sales','dim_customer'],['fact_sales','dim_product']],
+ 'Diagram of the star schema. The sales fact table is in the centre, linked to date, sales rep, customer and product dimensions.');
+
+/* sales dashboard, worked out from the star schema tables */
+const fact=(()=>{const F=D.fact_sales,ix=n=>F.cols.indexOf(n),cust=new Map(D.dim_customer.rows.map(x=>[x[0],x[4]])),prod=new Map(D.dim_product.rows.map(x=>[x[0],x[2]])),[o,d,c,p,s,f]=['order_id','date_key','customer_key','product_key','sales','profit'].map(ix);
+  return F.rows.map(x=>({order:x[o],month:x[d].slice(0,7),year:x[d].slice(0,4),prov:cust.get(x[c]),cat:prod.get(x[p]),sales:x[s],profit:x[f]}))})();
+const add=(rows,k)=>rows.reduce((t,x)=>t+x[k],0),group=(rows,k)=>{const g={};for(const x of rows)(g[x[k]]??=[]).push(x);return g};
+const money=v=>v>=1e6?`R${(v/1e6).toFixed(1)}m`:`R${Math.round(v/1e3)}k`,pct=rows=>100*add(rows,'profit')/add(rows,'sales');
+function amounts(id,rows,fmt){const top=Math.max(...rows.map(x=>x[1]));$(id).innerHTML=rows.map(([a,b])=>`<li><span>${esc(a)}</span><i style="--w:${b/top}">${fmt(b)}</i></li>`).join('')}
+const cats=Object.entries(group(fact,'cat')).sort((a,b)=>add(b[1],'sales')-add(a[1],'sales')).map(x=>x[0]),provs=Object.entries(group(fact,'prov')).sort((a,b)=>add(b[1],'sales')-add(a[1],'sales')).map(x=>x[0]);
+$('f-prov').insertAdjacentHTML('beforeend',provs.map(p=>`<option>${esc(p)}</option>`).join(''));
+function dashboard(){
+  const y=$('f-year').value,pr=$('f-prov').value,rows=fact.filter(x=>(!y||x.year===y)&&(!pr||x.prov===pr));
+  $('kpi').innerHTML=[['Sales',money(add(rows,'sales'))],['Profit',money(add(rows,'profit'))],['Profit margin',pct(rows).toFixed(1)+'%'],['Orders',new Set(rows.map(x=>x.order)).size.toLocaleString('en-US')]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  const m=group(rows,'month'),names=[...new Set(fact.filter(x=>!y||x.year===y).map(x=>x.month))].sort(),v=names.map(n=>add(m[n]??[],'sales')/1e3),peak=v.indexOf(Math.max(...v));
+  const step=[25,50,100,200,250,500].find(q=>q*4>=v[peak]*1.12)??500,top=Math.ceil(v[peak]*1.12/step)*step;
+  line('c-sales',names.map(n=>n+'-01'),[{data:v,color:'var(--line)',marks:[[peak,-14]]}],{min:0,max:top,step,axis:q=>q.toLocaleString('en-US'),fmt:q=>'R'+Math.round(q).toLocaleString('en-US')+'k',name:month,tick:d=>{const k=+d.slice(5,7);return y?(k%3===1?month(d).split(' ')[0]:''):k===1||k===7?month(d).replace(' 20',' '):''},label:'Line chart of sales by month'});
+  const c=group(rows,'cat'),p=group(rows,'prov');
+  amounts('b-cat',cats.filter(k=>c[k]).map(k=>[k,add(c[k],'sales')]),money);
+  amounts('b-mar',cats.filter(k=>c[k]).map(k=>[k,pct(c[k])]),q=>q.toFixed(1)+'%');
+  amounts('b-prov',provs.filter(k=>p[k]).map(k=>[k,add(p[k],'sales')]),money);
+}
+$('f-year').onchange=$('f-prov').onchange=dashboard;dashboard();
+$('todash').onclick=e=>{e.preventDefault();$('s-dash').scrollIntoView()};
+const by=group(fact,'year'),dry=group(fact.filter(x=>x.cat==='Dry goods'),'year');
+amounts('b-grow',[['Sales 2025',add(by[2025],'sales')],['Sales 2026',add(by[2026],'sales')],['Profit 2025',add(by[2025],'profit')],['Profit 2026',add(by[2026],'profit')]],money);
+amounts('b-dry',[['Margin 2025',pct(dry[2025])],['Margin 2026',pct(dry[2026])]],q=>q.toFixed(1)+'%');
+explorer('d-sales',[
+  {name:'customer',key:'n_customer',note:'Before: the normalised customer table holds only a city number.'},
+  {name:'dim_customer',key:'dim_customer',note:'After: city and province are written out on every customer row.'},
+  {name:'product',key:'n_product',note:'Before: the normalised product table holds category and supplier numbers.'},
+  {name:'dim_product',key:'dim_product',note:'After: category and supplier names are on every product row.'},
+  {name:'fact_sales',key:'fact_sales',note:'One row for each product on each order. Amounts are in rand.'}]);
 show();
 }</script>
 </body>
