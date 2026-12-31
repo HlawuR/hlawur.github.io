@@ -1,7 +1,10 @@
 # Data engineering portfolio
 
+**[View the live portfolio](https://hlawur.github.io)**
+
 Hlawulekani Rikhotso, data engineer and analyst, Johannesburg
 
+[hlawulekanirikhotso@gmail.com](mailto:hlawulekanirikhotso@gmail.com)
 
 | Project | Question it answers | Tools |
 |---|---|---|
