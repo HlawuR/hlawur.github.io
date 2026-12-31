@@ -85,7 +85,7 @@ p{margin:0;max-width:66ch}a{color:var(--line);text-underline-offset:3px}
 <article class="card"><b>1,960</b><span>clean shipments from 2,040 raw rows</span><h3>Wholesale freight pipeline</h3><p>Turns messy shipment files into a report on which delivery routes make money and which run late.</p><ul class="tags"><li>SQL</li><li>Python</li><li>DuckDB</li><li>pytest</li><li>Star schema</li></ul><a class="btn" href="#freight">View freight case study</a></article>
 <article class="card"><b>11,780</b><span>daily rates loaded, with no duplicates</span><h3>Rand tracker</h3><p>Downloads daily exchange rates, loads only what is new, and keeps a monthly table up to date.</p><ul class="tags"><li>SQL</li><li>Python</li><li>DuckDB</li><li>GitHub Actions</li><li>pytest</li></ul><a class="btn" href="#rand">View rand case study</a></article>
 <article class="card"><b>29% less</b><span>electricity used per person than in 2007</span><h3>South Africa’s electricity</h3><p>An analysis of how the country’s power supply and demand have changed since 2000.</p><ul class="tags"><li>Python</li><li>pandas</li><li>Matplotlib</li><li>Jupyter</li></ul><a class="btn" href="#electricity">View electricity case study</a></article>
-<article class="card"><b>9 tables to 5</b><span>from normalised database to star schema</span><h3>Wholesale sales model</h3><p>Reshapes a normalised sales database for reporting, then uses it to run an interactive dashboard.</p><ul class="tags"><li>SQL</li><li>Data modelling</li><li>Star schema</li><li>DuckDB</li><li>Dashboard</li></ul><a class="btn" href="#sales">View sales model case study</a></article>
+<article class="card"><b>4,329</b><span>order lines modelled into a star schema</span><h3>Wholesale sales model</h3><p>Reshapes a normalised sales database for reporting, then uses it to run an interactive dashboard.</p><ul class="tags"><li>SQL</li><li>Data modelling</li><li>Star schema</li><li>DuckDB</li><li>Dashboard</li></ul><a class="btn" href="#sales">View sales model case study</a></article>
 </div></section>
 
 <section class="tint"><div class="sec in"><h2>How I approach a project</h2>
@@ -165,15 +165,15 @@ td mark{background:var(--mark);color:inherit;padding:2px 5px;margin:-2px -5px;bo
 
 <div data-page="freight" hidden>
 <section class="pg"><div class="in"><h1>Wholesale freight pipeline</h1><p>A small pipeline that cleans shipment files and reports on every delivery route. Built with Python, SQL and DuckDB.</p><div class="go2"><a class="btn" href="https://github.com/HlawuR/hlawur.github.io/tree/main/freight-pipeline">View the code on GitHub</a></div></div></section>
-<section class="sec in"><h2>The problem</h2><p>A freight business moves goods from Johannesburg to six cities. Its shipment files mix up dates, spellings and weights, so nobody can say with confidence which routes are worth running.</p>
+<section class="sec in"><h2>Problem</h2><p>A freight business moves goods from Johannesburg to six cities. Its shipment files mix up dates, spellings and weights, so nobody can say with confidence which routes are worth running.</p>
 <p>My work at ID Verification Systems includes building a freight database. This is a separate practice project: every shipment and customer in it is made up.</p>
 <ul class="qs"><li>Which routes keep the most of what they earn?</li><li>Which routes deliver late most often?</li><li>How much of the raw data can be trusted?</li></ul></section>
-<section class="tint"><div class="sec in"><h2>The data</h2><p>2,040 shipment rows from January to June 2026, plus a customer list and a city list.</p>
+<section class="tint"><div class="sec in"><h2>Data</h2><p>2,040 shipment rows from January to June 2026, plus a customer list and a city list.</p>
 <dl class="cols"><div><dt>shipment_id</dt><dd>One number per load</dd></div><div><dt>customer_id</dt><dd>Links to the customer list</dd></div><div><dt>destination</dt><dd>City, spelled in many ways</dd></div><div><dt>pickup_date</dt><dd>When the load left</dd></div><div><dt>promised_date</dt><dd>When it was due</dd></div><div><dt>delivered_date</dt><dd>When it arrived</dd></div><div><dt>weight</dt><dd>In kg, sometimes with the unit typed in</dd></div><div><dt>price_zar</dt><dd>What the customer paid</dd></div><div><dt>cost_zar</dt><dd>What the trip cost</dd></div></dl>
 <div id="d-freight"></div></div></section>
 <section class="sec in"><h2>Cleaning it</h2><p>What the pipeline changes or removes, before and after.</p>
 <ul class="fix"><li><mark>Nelspruit</mark>→<span>Mbombela</span></li><li><mark>03/04/2026</mark>→<span>2026-04-03</span></li><li><mark>16600 kg</mark>→<span>16600</span></li><li><mark>Same row sent twice</mark>→<span>Kept once (40 repeats removed)</span></li><li><mark>Weight of -500</mark>→<span>Set aside as “bad weight” (25 rows)</span></li><li><mark>Customer C99</mark>→<span>Set aside as “unknown customer” (15 rows)</span></li></ul></section>
-<section class="sec in" style="padding-top:0"><h2>The answers</h2>
+<section class="sec in" style="padding-top:0"><h2>Solution</h2>
 <div class="ans"><div><h3>Which routes keep the most of what they earn?</h3><b>23.6%</b><p>Polokwane keeps the most. Gqeberha keeps only 3.3%, although it brings in the second-highest revenue.</p></div><ul class="bars" id="b-margin"></ul><details class="wide"><summary>See the query</summary><pre tabindex="0"><code>SELECT destination,
        round(100 * sum(profit_zar) / sum(price_zar), 1) AS margin_pct
 FROM fact_shipment
@@ -198,9 +198,9 @@ ORDER BY 2 DESC;
 
 <div data-page="rand" hidden>
 <section class="pg"><div class="in"><h1>Rand tracker</h1><p>A daily pipeline that follows the rand against the US dollar. Built with Python, SQL, DuckDB and GitHub Actions.</p><div class="go2"><a class="btn" href="https://github.com/HlawuR/hlawur.github.io/tree/main/rand-tracker">View the code on GitHub</a></div></div></section>
-<section class="sec in"><h2>The problem</h2><p>A business that pays for imports in dollars needs to know what the rand is doing. Downloading and copying rates by hand every day is slow, and easy to get wrong.</p>
+<section class="sec in"><h2>Problem</h2><p>A business that pays for imports in dollars needs to know what the rand is doing. Downloading and copying rates by hand every day is slow, and easy to get wrong.</p>
 <ul class="qs"><li>Where is the rand now, compared with recent months?</li><li>When was it at its weakest?</li><li>How much can it move within one month?</li></ul></section>
-<section class="tint"><div class="sec in"><h2>The data</h2><p>11,780 daily rates since January 1980. This is real data from the US Federal Reserve, through the <a href="https://github.com/datasets/exchange-rates">exchange-rates dataset</a>.</p>
+<section class="tint"><div class="sec in"><h2>Data</h2><p>11,780 daily rates since January 1980. This is real data from the US Federal Reserve, through the <a href="https://github.com/datasets/exchange-rates">exchange-rates dataset</a>.</p>
 <dl class="cols"><div><dt>month</dt><dd>First day of the month</dd></div><div><dt>average_rate</dt><dd>Average rand per dollar</dd></div><div><dt>lowest_rate</dt><dd>Strongest day for the rand</dd></div><div><dt>highest_rate</dt><dd>Weakest day for the rand</dd></div><div><dt>days</dt><dd>Trading days in the average</dd></div></dl>
 <div id="d-rand"></div></div></section>
 <section class="sec in"><h2>How it runs</h2>
@@ -213,7 +213,7 @@ FROM read_csv(?, header = true, all_varchar = true)
 WHERE "Country" = 'South Africa'
   AND "Exchange rate" IS NOT NULL            -- weekends and holidays are blank
   AND CAST("Date" AS DATE) &gt;= ?"""</code></pre></details></section>
-<section class="sec in" style="padding-top:0"><h2>The answers</h2>
+<section class="sec in" style="padding-top:0"><h2>Solution</h2>
 <div class="ans"><div><h3>Where is the rand now, compared with recent months?</h3><b>R17.57</b><p>That is the average price of a dollar in December 2026, up to the 24th. In February it was R15.99. The scale on this chart starts at R15.</p></div><div class="plot" id="c-rand"></div></div>
 <div class="ans"><div><h3>When was it at its weakest?</h3><b>May 2023</b><p>A dollar cost R19.03 on average that month, the highest monthly figure since 1980.</p></div><pre tabindex="0"><code>SELECT month, average_rate
 FROM rand_monthly
@@ -234,12 +234,12 @@ LIMIT 1;
 
 <div data-page="electricity" hidden>
 <section class="pg"><div class="in"><h1>South Africa’s electricity since 2000</h1><p>A data analysis of 26 years of national figures. Built with Python, pandas, Matplotlib and Jupyter.</p><div class="go2"><a class="btn" href="https://github.com/HlawuR/hlawur.github.io/tree/main/power-analysis">View the code on GitHub</a></div></div></section>
-<section class="sec in"><h2>The problem</h2><p>People talk about electricity in South Africa every day, but usually about this week. I wanted to see the long-term picture in a few clear charts.</p>
+<section class="sec in"><h2>Problem</h2><p>People talk about electricity in South Africa every day, but usually about this week. I wanted to see the long-term picture in a few clear charts.</p>
 <ul class="qs"><li>How much of our electricity still comes from coal?</li><li>How fast have solar and wind grown?</li><li>Is each person using more electricity, or less?</li></ul></section>
-<section class="tint"><div class="sec in"><h2>The data</h2><p>One row per year from 2000 to 2025. This is real data from <a href="https://github.com/owid/energy-data">Our World in Data</a>, CC BY 4.0. No years or values are missing, and the sources add up to the total.</p>
+<section class="tint"><div class="sec in"><h2>Data</h2><p>One row per year from 2000 to 2025. This is real data from <a href="https://github.com/owid/energy-data">Our World in Data</a>, CC BY 4.0. No years or values are missing, and the sources add up to the total.</p>
 <dl class="cols"><div><dt>electricity_generation</dt><dd>Total produced, in TWh</dd></div><div><dt>coal_electricity</dt><dd>And one column for each other source</dd></div><div><dt>electricity_demand</dt><dd>Total used, in TWh</dd></div><div><dt>electricity_demand_per_capita</dt><dd>Used per person, in kWh</dd></div><div><dt>population</dt><dd>Number of people</dd></div></dl>
 <div id="d-power"></div></div></section>
-<section class="sec in"><h2>The answers</h2>
+<section class="sec in"><h2>Solution</h2>
 <div class="ans"><div><h3>How much of our electricity still comes from coal?</h3><b>81%</b><p>Down from 93% in 2000. Most of the drop came after 2010.</p></div><div class="plot" id="c-coal"></div></div>
 <div class="ans"><div><h3>How fast have solar and wind grown?</h3><b>13%</b><p>Together they went from almost nothing in 2013 to 13% of the total in 2025. The chart shows terawatt-hours (TWh) a year.</p></div><div class="plot" id="c-green"></div></div>
 <div class="ans"><div><h3>Is each person using more electricity, or less?</h3><b>29% less</b><p>Demand per person peaked at 5,152 kWh in 2007 and was 3,658 kWh in 2025.</p></div><div class="plot" id="c-person"></div><details class="wide"><summary>See the Python</summary><pre tabindex="0"><code>person = power["electricity_demand_per_capita"]
@@ -275,7 +275,7 @@ change = 100 * (person[2025] / person[peak] - 1)
 </style>
 <div data-page="sales" hidden>
 <section class="pg"><div class="in"><h1>Wholesale sales model</h1><p>From a normalised database to a star schema, and then to a dashboard. Built with SQL, Python and DuckDB.</p><div class="go2"><a class="btn go" href="#sales" id="todash">Go to the dashboard</a><a class="btn" href="https://github.com/HlawuR/hlawur.github.io/tree/main/sales-model">View the code on GitHub</a></div></div></section>
-<section class="sec in"><h2>The problem</h2><p>A database that takes orders and a database that answers questions need different shapes. The first must store each fact once, so nothing gets out of step. The second must be quick and easy to query.</p>
+<section class="sec in"><h2>Problem</h2><p>A database that takes orders and a database that answers questions need different shapes. The first must store each fact once, so nothing gets out of step. The second must be quick and easy to query.</p>
 <p>This project builds both for a wholesale business, using sample data made up for it.</p>
 <ul class="qs"><li>Is the business growing, and is profit keeping up?</li><li>Which category is holding profit back?</li><li>Does the simpler model still give the right answer?</li></ul></section>
 <section class="tint"><div class="sec in"><h2>Step 1: the normalised database</h2><p>Nine tables in third normal form. A city name is stored once, so it can only be corrected in one place. Keys and checks refuse an order for an unknown customer or a quantity of zero.</p>
@@ -308,7 +308,7 @@ ORDER BY 1, 2;</code></pre></div></section>
 <dl class="kpi" id="kpi" aria-live="polite"></dl>
 <section><h4>Sales by month (R thousand)</h4><div class="plot" id="c-sales"></div></section>
 <section class="trio"><div><h4>Sales by category</h4><ul class="bars" id="b-cat"></ul></div><div><h4>Profit margin by category</h4><ul class="bars" id="b-mar"></ul></div><div><h4>Sales by province</h4><ul class="bars" id="b-prov"></ul></div></section></div></div></section>
-<section class="sec in"><h2>The answers</h2>
+<section class="sec in"><h2>Solution</h2>
 <div class="ans"><div><h3>Is the business growing, and is profit keeping up?</h3><b>17% growth</b><p>Sales rose from R12.4 million in 2025 to R14.4 million in 2026. Profit rose only 8%, so it is not keeping up.</p></div><ul class="bars" id="b-grow"></ul></div>
 <div class="ans"><div><h3>Which category is holding profit back?</h3><b>Dry goods</b><p>Its margin fell from 15.0% to 9.3%, while every other category stayed level. It matters because dry goods is the biggest seller.</p></div><ul class="bars" id="b-dry"></ul></div>
 <div class="ans"><div><h3>Does the simpler model still give the right answer?</h3><b>Yes, exactly</b><p>The build compares both models every time it runs, and stops if a single total differs. All 4,329 order lines are in the fact table.</p></div><pre tabindex="0"><code>if rows(db, sql("question_normalised.sql")) != rows(db, sql("question_star.sql")):
@@ -316,7 +316,7 @@ ORDER BY 1, 2;</code></pre></div></section>
 lines, facts = (rows(db, f"SELECT count(*) FROM {t}")[0][0] for t in ("normalised.order_line", "star.fact_sales"))
 if lines != facts:
     raise ValueError(f"Expected {lines} rows in fact_sales, found {facts}")</code></pre></div></section>
-<section class="tint"><div class="sec in"><h2>The data</h2><p>Compare the customer and product tables before and after, or look through the fact table.</p><div id="d-sales"></div></div></section>
+<section class="tint"><div class="sec in"><h2>Data</h2><p>Compare the customer and product tables before and after, or look through the fact table.</p><div id="d-sales"></div></div></section>
 <section class="sec in duo"><div><h2>What I would recommend</h2><ul class="rec"><li><b>Review dry goods prices or suppliers.</b> Costs rose 12% in 2026 but prices only 5%. Getting back to a 15% margin needs prices about 7% higher.</li><li><b>Plan stock for December.</b> It was the biggest month in both years.</li></ul></div><div><h2>What I would do next</h2><ul class="rec"><li>Keep history when a customer moves city (a type 2 dimension)</li><li>Load only new orders each day</li><li>Add targets for each sales rep, to compare with actual sales</li></ul></div></section>
 </div>
 
