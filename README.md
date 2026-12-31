@@ -2,7 +2,6 @@
 
 Hlawulekani Rikhotso, data engineer and analyst, Johannesburg
 
-[hlawulekanirikhotso@gmail.com](mailto:hlawulekanirikhotso@gmail.com)
 
 | Project | Question it answers | Tools |
 |---|---|---|
