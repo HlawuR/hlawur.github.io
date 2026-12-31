@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hlawulekani Rikhotso</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1524);--ink:light-dark(#152036,#eef2f8);--soft:light-dark(#54607a,#a9b5ca);--rule:light-dark(#d8dfea,#2b3953);--panel:light-dark(#f0f6fd,#131f36);--line:light-dark(#1459c7,#78b0f7);--two:light-dark(#c2601a,#e08a45);--mark:light-dark(#fdeccd,#5a4316);--navy:#0f2145}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.18;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px)}h2{font-size:clamp(25px,3vw,34px)}h3{font-size:19px;line-height:1.35}
+p{margin:0;max-width:66ch}a{color:var(--line);text-underline-offset:3px}
+.in{max-width:1180px;margin:auto;padding-inline:max(4vw,16px)}
+.soft{color:var(--soft)}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--line);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{border-bottom:1px solid var(--rule)}
+.bar .in{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;padding-block:10px}
+.bar a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+.bar a:first-child{margin-right:auto;font-weight:700;font-size:18px}
+.bar a:not(:first-child):hover,.bar a[aria-current]{border-color:var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:1px solid var(--line);border-radius:6px;background:none;color:var(--line);font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
+.btn:hover,.btn.go{background:var(--line);color:var(--bg)}.btn.go:hover{filter:brightness(.9)}
+.btn:disabled{opacity:.4;pointer-events:none}
+.go2{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+@media(max-width:620px){.bar .in{gap:0 18px}.bar a:first-child{width:100%}}
+</style>
+<header class="bar"><nav class="in" aria-label="Main"><a href="#home">Hlawulekani Rikhotso</a><a href="#home" data-n="home">Home</a><a href="#about" data-n="about">About</a><a href="#projects" data-n="projects">Projects</a><a href="#tools" data-n="tools">Tools</a><a href="#contact" data-n="contact">Contact</a></nav></header>
+
+<main>
+<style>
+.hero{background:var(--panel)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:center;padding-block:clamp(40px,6vw,84px)}
+.role{font-size:19px;font-weight:600;margin-top:12px}
+.hero p.soft{margin-top:14px;max-width:52ch}
+.plot{position:relative;margin-top:14px;--grid:var(--rule)}
+.plot svg{display:block;width:100%;height:260px;touch-action:pan-y}
+.plot text{font:14px Manrope,"Segoe UI",Arial,sans-serif;fill:var(--soft)}
+.plot .big{font-weight:700;font-size:15px;fill:var(--ink)}
+.tip{position:absolute;top:0;padding:6px 10px;border-radius:4px;background:#0b1730;color:#fff;border:1px solid #47608c;font-size:14px;line-height:1.35;pointer-events:none;white-space:nowrap;visibility:hidden}
+.cap{font-size:14px;color:var(--soft)}
+.sec{padding-block:clamp(40px,5.5vw,76px)}
+.tint{background:var(--panel)}
+.sec h2+p{margin-top:10px;color:var(--soft)}.sec h2+p+p{margin-top:12px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px}
+.card{display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--rule);border-radius:10px;padding:26px;background:var(--bg)}
+.card>b{font-size:34px;font-weight:700;line-height:1.1}.card>b+span{font-size:15px;color:var(--soft);margin:4px 0 20px}
+.card h3{font-size:21px}.card p{margin-top:8px;color:var(--soft)}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px;padding:0}
+.tags li{background:var(--panel);border-radius:4px;padding:3px 10px;font-size:14px;font-weight:500}
+.card .btn{margin-top:auto}
+.steps{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.steps li{border-top:3px solid var(--line);padding-top:14px}
+.steps b{display:block;font-size:18px}.steps span{color:var(--soft);font-size:15px}
+.tools{list-style:none;margin:28px 0 0;padding:0}
+.tools>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:12px 48px;padding-block:24px;border-top:1px solid var(--rule)}
+.tools .tags{margin:0}.tools .tags li{padding:7px 14px;font-size:16px;border-radius:6px}
+.tools p{margin-top:12px;color:var(--soft);font-size:15px;max-width:none}
+@media(max-width:760px){.tools>li{grid-template-columns:minmax(0,1fr)}}
+.call{background:var(--navy);color:#fff}
+.call .sec h2+p{margin-top:10px;color:#cbd7eb}
+.call .btn{border-color:#fff;color:#fff}.call .btn.go,.call .btn:hover{background:#fff;color:#0f2145}
+.call :focus-visible{outline-color:#fff}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div data-page="home">
+<section class="hero"><div class="in"><div><h1>Hlawulekani Rikhotso</h1>
+<p class="role">Data engineer and analyst with a research background</p>
+<p class="soft">I use SQL, Python, Oracle and Power BI to prepare data, build reports and support day-to-day decisions. I hold an MSc in Chemistry and am completing a PhD in Chemical Engineering.</p>
+<div class="go2"><a class="btn go" href="#projects">View my projects</a><a class="btn" href="#about">About me</a></div></div>
+<div><h3>One dollar, in rand, since 1980</h3><div class="plot" id="c-long"></div><p class="cap">Monthly average to December 2026, from my rand tracker project.</p></div></div></section>
+
+<section class="sec in" id="s-projects"><h2>Projects</h2><p>Three case studies, each with the data, the queries and what I would recommend.</p>
+<div class="cards">
+<article class="card"><b>1,960</b><span>clean shipments from 2,040 raw rows</span><h3>Wholesale freight pipeline</h3><p>Turns messy shipment files into a report on which delivery routes make money and which run late.</p><ul class="tags"><li>SQL</li><li>Python</li><li>DuckDB</li><li>pytest</li><li>Star schema</li></ul><a class="btn" href="#freight">View freight case study</a></article>
+<article class="card"><b>11,780</b><span>daily rates loaded, with no duplicates</span><h3>Rand tracker</h3><p>Downloads daily exchange rates, loads only what is new, and keeps a monthly table up to date.</p><ul class="tags"><li>SQL</li><li>Python</li><li>DuckDB</li><li>GitHub Actions</li><li>pytest</li></ul><a class="btn" href="#rand">View rand case study</a></article>
+<article class="card"><b>29% less</b><span>electricity used per person than in 2007</span><h3>South Africa’s electricity</h3><p>An analysis of how the country’s power supply and demand have changed since 2000.</p><ul class="tags"><li>Python</li><li>pandas</li><li>Matplotlib</li><li>Jupyter</li></ul><a class="btn" href="#electricity">View electricity case study</a></article>
+</div></section>
+
+<section class="tint"><div class="sec in"><h2>How I approach a project</h2>
+<ol class="steps"><li><b>Understand</b><span>Agree on the question, and who will use the answer</span></li><li><b>Structure</b><span>Design tables and rules that keep the data consistent</span></li><li><b>Check</b><span>Clean the data, and set bad records aside with a reason</span></li><li><b>Explain</b><span>Show the result clearly, with its limits</span></li></ol></div></section>
+
+<section class="sec in" id="s-tools"><h2>Tools and skills</h2><p>What I work with, and where I have used it.</p>
+<ul class="tools">
+<li><h3>Databases and SQL</h3><div><ul class="tags"><li>SQL</li><li>Oracle Database</li><li>PL/SQL</li><li>Oracle APEX</li><li>PostgreSQL</li><li>DuckDB</li><li>Stored procedures</li><li>Triggers</li><li>Relational design</li></ul><p>Used in: Freight database at ID Verification Systems, and the freight and rand projects</p></div></li>
+<li><h3>Data engineering</h3><div><ul class="tags"><li>Data modelling</li><li>Dimensional modelling</li><li>Star schema design</li><li>ETL and ELT</li><li>Data pipelines</li><li>Data ingestion</li><li>Data transformation</li><li>Data integration</li><li>Incremental loading</li><li>Data quality checks</li><li>Medallion architecture</li><li>Azure Databricks</li></ul><p>Used in: ETL work at Sand Technologies, a Databricks practice workspace, and the freight and rand projects</p></div></li>
+<li><h3>Python and analysis</h3><div><ul class="tags"><li>Python</li><li>pandas</li><li>Matplotlib</li><li>Jupyter</li><li>Exploratory analysis</li><li>Predictive modelling</li><li>Data validation</li></ul><p>Used in: Predictive maintenance at Sand Technologies, and the electricity project</p></div></li>
+<li><h3>Business intelligence</h3><div><ul class="tags"><li>Power BI</li><li>Power BI data models</li><li>Dashboards</li><li>KPI reporting</li><li>Microsoft Excel</li></ul><p>Used in: Reporting at Kelnir Projects and Sand Technologies</p></div></li>
+<li><h3>Research and reporting</h3><div><ul class="tags"><li>Quantitative research</li><li>Literature reviews</li><li>Technical reports</li><li>Funding applications</li><li>Research budgets</li></ul><p>Used in: MSc and PhD research, and teaching at Wits</p></div></li>
+</ul></section>
+</div>
+
+<style>
+.pg{background:var(--panel);padding-block:clamp(36px,5vw,64px)}
+.pg p{margin-top:12px;font-size:18px;color:var(--soft)}
+.jobs{list-style:none;margin:26px 0 0;padding:0}
+.jobs>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:8px 48px;padding-block:26px;border-top:1px solid var(--rule)}
+.jobs span{display:block;color:var(--soft)}
+.jobs ul{margin:0;padding-left:20px}.jobs ul li+li{margin-top:6px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px}
+.plain{list-style:none;margin:18px 0 0;padding:0}.plain li{padding-block:12px;border-top:1px solid var(--rule)}.plain span{display:block;color:var(--soft)}
+@media(max-width:760px){.jobs>li,.duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div data-page="about" hidden>
+<section class="pg"><div class="in"><h1>About me</h1><p>I am a data and research professional with experience in data science, database development, process analysis and business intelligence. I hold an MSc in Chemistry and am completing a PhD in Chemical Engineering, so I am used to asking careful questions and checking the evidence.</p></div></section>
+<section class="sec in"><h2>Experience</h2>
+<ol class="jobs">
+<li><div><h3>Software/Data Engineer</h3><span>ID Verification Systems</span><span>June 2025 to present</span></div><ul><li>Designed and developed a relational database for a wholesale freight business</li><li>Wrote Oracle PL/SQL procedures and triggers to automate operations and apply business rules</li><li>Added validations, transaction handling and exception handling to make processing more reliable</li><li>Developed Oracle APEX forms and reporting dashboards</li><li>Set up role-based access and database permissions</li></ul></li>
+<li><div><h3>Process Optimisation Analyst</h3><span>Kelnir Projects</span><span>October 2024 to March 2025</span></div><ul><li>Collected, prepared and analysed data for greenhouse gas accounting and performance reporting</li><li>Built Power BI data models and dashboards to present performance indicators</li><li>Reviewed data and reports to find trends that support process improvement</li></ul></li>
+<li><div><h3>Data Scientist</h3><span>Sand Technologies</span><span>July 2023 to June 2024</span></div><ul><li>Prepared, cleaned and analysed data in Python and SQL for predictive maintenance projects</li><li>Used acoustic logger data to investigate water networks and patterns linked to component failure</li><li>Worked on renewable energy analytics to find ways to reduce energy use and load</li><li>Supported ETL workflows, and presented findings in Power BI</li></ul></li>
+<li><div><h3>Researcher and Teaching Assistant</h3><span>University of the Witwatersrand</span><span>February 2021 to March 2024</span></div><ul><li>Analysed research data and prepared technical reports and visuals</li><li>Helped students with data analysis and statistical interpretation</li><li>Supported literature reviews and research documentation</li></ul></li>
+</ol></section>
+<section class="tint"><div class="sec in duo"><div><h2>Research and funding</h2><ul class="rec"><li>Prepared funding applications for MSc and PhD projects, from motivation and method to expected outcomes</li><li>Built project budgets and costed equipment, consumables and other resources</li><li>Reviewed published research to find knowledge gaps and support proposals</li></ul></div><div><h2>Data platform practice</h2><ul class="rec"><li>Configured an Azure Databricks workspace and compute environment</li><li>Created catalogs, schemas and tables, and worked with data in notebooks</li><li>Applied the Bronze, Silver and Gold layers to separate raw, refined and curated data</li></ul></div></div></section>
+<section><div class="sec in duo"><div><h2>Education</h2><ul class="plain"><li><b>PhD in Chemical Engineering (in progress)</b><span>University of South Africa (UNISA), 2025 to present</span></li><li><b>MSc in Chemistry, Materials Science</b><span>University of the Witwatersrand</span></li><li><b>BSc Honours in Chemistry</b><span>Rhodes University, 2020</span></li><li><b>BSc in Biological and Environmental Science</b><span>Microbiology and Chemistry, North-West University</span></li></ul></div>
+<div><h2>Training</h2><ul class="plain"><li><b>Data Science Bootcamp</b><span>Explore AI Academy, 12 months, including Power BI</span></li><li><b>SQL for Data Science</b><span>UC Davis</span></li><li><b>Advanced SQL</b><span>HackerRank</span></li></ul></div></div></section>
+</div>
+
+<style>
+.qs{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.qs li{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:20px;font-weight:600;line-height:1.45}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;margin:22px 0 0}
+.cols div{padding-block:12px;border-top:1px solid var(--rule)}
+.cols dt{font:600 14px/1.5 ui-monospace,Consolas,monospace}.cols dd{margin:2px 0 0;color:var(--soft);font-size:15px}
+.fix{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.fix li{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1.3fr);gap:10px;align-items:center;padding-block:12px;border-top:1px solid var(--rule)}
+.fix mark{background:var(--mark);color:inherit;padding:2px 7px;border-radius:3px;justify-self:start}
+.ans{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 56px;padding-block:34px;border-top:1px solid var(--rule);margin-top:28px}
+.ans+.ans{margin-top:0}.ans:last-child{padding-bottom:0}
+.ans>div>b{display:block;font-size:clamp(34px,4.4vw,48px);line-height:1.1;margin:12px 0 6px;color:var(--line)}
+.bars{list-style:none;margin:0;padding:0}
+.bars li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;min-height:38px}
+.bars i{display:flex;align-items:center;gap:8px;font-style:normal;font-weight:600}
+.bars i::before{content:"";height:18px;width:calc((100% - 60px)*var(--w));background:var(--line);border-radius:0 4px 4px 0}
+pre{margin:0;padding:18px;overflow-x:auto;background:var(--navy);color:#eef2f8;border-radius:6px;font:14px/1.6 ui-monospace,Consolas,monospace}
+.wide{grid-column:1/-1}
+details{margin-top:4px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--line)}summary::before{content:"+";width:20px;font-size:20px}details[open] summary::before{content:"–"}
+.rec{margin:18px 0 0;padding-left:20px;max-width:66ch}.rec li+li{margin-top:10px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
+.tabs{display:flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-right:auto}
+.tabs button{min-height:46px;padding:0 16px;border:0;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.tabs button+button{border-left:1px solid var(--rule)}
+.tabs button[aria-pressed=true]{background:var(--line);color:var(--bg);font-weight:600}
+.ctl input{min-height:46px;width:220px;padding:0 12px;border:1px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+.note{margin-top:12px;color:var(--soft);font-size:15px}
+.scroll{overflow-x:auto;margin-top:12px;border:1px solid var(--rule);border-radius:6px}
+table{background:var(--bg);border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 14px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--rule)}
+th{background:var(--panel);font-weight:700}tr:last-child td{border-bottom:0}.n{text-align:right}
+td mark{background:var(--mark);color:inherit;padding:2px 5px;margin:-2px -5px;border-radius:3px}
+.pager{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.pager span{margin-right:auto;color:var(--soft);font-size:15px}
+@media(max-width:800px){.qs,.ans,.fix{grid-template-columns:minmax(0,1fr)}.qs{gap:12px}.cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.ctl input{width:100%}}
+@media(max-width:480px){.pager .btn{padding:0 12px;font-size:15px}.pager{gap:8px}.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<div data-page="freight" hidden>
+<section class="pg"><div class="in"><h1>Wholesale freight pipeline</h1><p>A small pipeline that cleans shipment files and reports on every delivery route. Built with Python, SQL and DuckDB.</p></div></section>
+<section class="sec in"><h2>The problem</h2><p>A freight business moves goods from Johannesburg to six cities. Its shipment files mix up dates, spellings and weights, so nobody can say with confidence which routes are worth running.</p>
+<p>My work at ID Verification Systems includes building a freight database. This is a separate practice project: every shipment and customer in it is made up.</p>
+<ul class="qs"><li>Which routes keep the most of what they earn?</li><li>Which routes deliver late most often?</li><li>How much of the raw data can be trusted?</li></ul></section>
+<section class="tint"><div class="sec in"><h2>The data</h2><p>2,040 shipment rows from January to June 2026, plus a customer list and a city list.</p>
+<dl class="cols"><div><dt>shipment_id</dt><dd>One number per load</dd></div><div><dt>customer_id</dt><dd>Links to the customer list</dd></div><div><dt>destination</dt><dd>City, spelled in many ways</dd></div><div><dt>pickup_date</dt><dd>When the load left</dd></div><div><dt>promised_date</dt><dd>When it was due</dd></div><div><dt>delivered_date</dt><dd>When it arrived</dd></div><div><dt>weight</dt><dd>In kg, sometimes with the unit typed in</dd></div><div><dt>price_zar</dt><dd>What the customer paid</dd></div><div><dt>cost_zar</dt><dd>What the trip cost</dd></div></dl>
+<div id="d-freight"></div></div></section>
+<section class="sec in"><h2>Cleaning it</h2><p>What the pipeline changes or removes, before and after.</p>
+<ul class="fix"><li><mark>Nelspruit</mark>→<span>Mbombela</span></li><li><mark>03/04/2026</mark>→<span>2026-04-03</span></li><li><mark>16600 kg</mark>→<span>16600</span></li><li><mark>Same row sent twice</mark>→<span>Kept once (40 repeats removed)</span></li><li><mark>Weight of -500</mark>→<span>Set aside as “bad weight” (25 rows)</span></li><li><mark>Customer C99</mark>→<span>Set aside as “unknown customer” (15 rows)</span></li></ul></section>
+<section class="sec in" style="padding-top:0"><h2>The answers</h2>
+<div class="ans"><div><h3>Which routes keep the most of what they earn?</h3><b>23.6%</b><p>Polokwane keeps the most. Gqeberha keeps only 3.3%, although it brings in the second-highest revenue.</p></div><ul class="bars" id="b-margin"></ul><details class="wide"><summary>See the query</summary><pre tabindex="0"><code>SELECT destination,
+       round(100 * sum(profit_zar) / sum(price_zar), 1) AS margin_pct
+FROM fact_shipment
+GROUP BY destination
+ORDER BY margin_pct DESC;</code></pre></details></div>
+<div class="ans"><div><h3>Which routes deliver late most often?</h3><b>21.6%</b><p>Cape Town is late most often, with Gqeberha close behind at 21%. They are also the two longest routes.</p></div><ul class="bars" id="b-late"></ul><details class="wide"><summary>See the query</summary><pre tabindex="0"><code>SELECT destination,
+       round(100 * avg(CAST(is_late AS INTEGER)), 1) AS late_pct
+FROM fact_shipment
+GROUP BY destination
+ORDER BY late_pct DESC;</code></pre></details></div>
+<div class="ans"><div><h3>How much of the raw data can be trusted?</h3><b>98%</b><p>Of 2,000 unique shipments, 1,960 passed every check and 40 were set aside with a reason, so they can be fixed at the source.</p></div><pre tabindex="0"><code>SELECT coalesce(reject_reason, 'passed') AS result,
+       count(*) AS shipments
+FROM checked_shipments
+GROUP BY 1
+ORDER BY 2 DESC;
+
+-- passed            1960
+-- bad weight          25
+-- unknown customer    15</code></pre></div></section>
+<section class="tint"><div class="sec in duo"><div><h2>What I would recommend</h2><ul class="rec"><li><b>Review Gqeberha prices first.</b> At the same cost, prices would need to rise about 10% to reach a 12% margin.</li><li><b>Promise more time on the two long routes.</b> More than one load in five arrives late.</li><li><b>Stop bad weights and unknown customers at entry,</b> with a rule in the booking system.</li></ul></div><div><h2>What I would do next</h2><ul class="rec"><li>Load only new shipments each day, instead of rebuilding everything</li><li>Track late loads by month, to see if a route is getting better or worse</li><li>Move from DuckDB to a shared database once several people use it</li></ul></div></div></section>
+</div>
+
+<div data-page="rand" hidden>
+<section class="pg"><div class="in"><h1>Rand tracker</h1><p>A daily pipeline that follows the rand against the US dollar. Built with Python, SQL, DuckDB and GitHub Actions.</p></div></section>
+<section class="sec in"><h2>The problem</h2><p>A business that pays for imports in dollars needs to know what the rand is doing. Downloading and copying rates by hand every day is slow, and easy to get wrong.</p>
+<ul class="qs"><li>Where is the rand now, compared with recent months?</li><li>When was it at its weakest?</li><li>How much can it move within one month?</li></ul></section>
+<section class="tint"><div class="sec in"><h2>The data</h2><p>11,780 daily rates since January 1980. This is real data from the US Federal Reserve, through the <a href="https://github.com/datasets/exchange-rates">exchange-rates dataset</a>.</p>
+<dl class="cols"><div><dt>month</dt><dd>First day of the month</dd></div><div><dt>average_rate</dt><dd>Average rand per dollar</dd></div><div><dt>lowest_rate</dt><dd>Strongest day for the rand</dd></div><div><dt>highest_rate</dt><dd>Weakest day for the rand</dd></div><div><dt>days</dt><dd>Trading days in the average</dd></div></dl>
+<div id="d-rand"></div></div></section>
+<section class="sec in"><h2>How it runs</h2>
+<ol class="steps"><li><b>Download</b><span>Get the daily rates and keep an untouched copy</span></li><li><b>Load what is new</b><span>With a 30-day overlap to catch late corrections</span></li><li><b>Refuse bad values</b><span>A zero or negative rate stops the load</span></li><li><b>Summarise</b><span>Update the average, lowest and highest rate per month</span></li></ol>
+<details style="margin-top:20px"><summary>See how it loads only new days</summary><pre tabindex="0"><code># Start 30 days before the last loaded date, so late corrections are picked up too.
+LOAD = """
+INSERT OR REPLACE INTO rand_daily
+SELECT CAST("Date" AS DATE), CAST("Exchange rate" AS DOUBLE)
+FROM read_csv(?, header = true, all_varchar = true)
+WHERE "Country" = 'South Africa'
+  AND "Exchange rate" IS NOT NULL            -- weekends and holidays are blank
+  AND CAST("Date" AS DATE) &gt;= ?"""</code></pre></details></section>
+<section class="sec in" style="padding-top:0"><h2>The answers</h2>
+<div class="ans"><div><h3>Where is the rand now, compared with recent months?</h3><b>R17.57</b><p>That is the average price of a dollar in December 2026, up to the 24th. In February it was R15.99. The scale on this chart starts at R15.</p></div><div class="plot" id="c-rand"></div></div>
+<div class="ans"><div><h3>When was it at its weakest?</h3><b>May 2023</b><p>A dollar cost R19.03 on average that month, the highest monthly figure since 1980.</p></div><pre tabindex="0"><code>SELECT month, average_rate
+FROM rand_monthly
+ORDER BY average_rate DESC
+LIMIT 1;
+
+-- 2023-05-01   19.0322</code></pre></div>
+<div class="ans"><div><h3>How much can it move within one month?</h3><b>R1.22</b><p>In November 2026 the rate moved between R16.40 and R17.62, the widest range of the year.</p></div><pre tabindex="0"><code>SELECT month,
+       round(highest_rate - lowest_rate, 2) AS moved
+FROM rand_monthly
+WHERE month &gt;= '2026-01-01'
+ORDER BY moved DESC
+LIMIT 1;
+
+-- 2026-11-01   1.22</code></pre></div></section>
+<section class="tint"><div class="sec in duo"><div><h2>What it means for an importer</h2><p>A $10,000 invoice cost about R159,900 at February’s average rate and R175,700 at December’s. That is R15,800 more for the same goods.</p><ul class="rec"><li><b>Budget with a range,</b> not one fixed rate</li><li><b>Check the table before accepting</b> a quote in dollars</li></ul><p class="note">The table shows what has happened. It does not predict the rate.</p></div><div><h2>What I would do next</h2><ul class="rec"><li>Add the euro and the pound</li><li>Send an alert when the rate moves more than a set amount in a week</li><li>Join the rates to the freight costs, to see how much of a price rise comes from the rand</li></ul></div></div></section>
+</div>
+
+<div data-page="electricity" hidden>
+<section class="pg"><div class="in"><h1>South Africa’s electricity since 2000</h1><p>A data analysis of 26 years of national figures. Built with Python, pandas, Matplotlib and Jupyter.</p></div></section>
+<section class="sec in"><h2>The problem</h2><p>People talk about electricity in South Africa every day, but usually about this week. I wanted to see the long-term picture in a few clear charts.</p>
+<ul class="qs"><li>How much of our electricity still comes from coal?</li><li>How fast have solar and wind grown?</li><li>Is each person using more electricity, or less?</li></ul></section>
+<section class="tint"><div class="sec in"><h2>The data</h2><p>One row per year from 2000 to 2025. This is real data from <a href="https://github.com/owid/energy-data">Our World in Data</a>, CC BY 4.0. No years or values are missing, and the sources add up to the total.</p>
+<dl class="cols"><div><dt>electricity_generation</dt><dd>Total produced, in TWh</dd></div><div><dt>coal_electricity</dt><dd>And one column for each other source</dd></div><div><dt>electricity_demand</dt><dd>Total used, in TWh</dd></div><div><dt>electricity_demand_per_capita</dt><dd>Used per person, in kWh</dd></div><div><dt>population</dt><dd>Number of people</dd></div></dl>
+<div id="d-power"></div></div></section>
+<section class="sec in"><h2>The answers</h2>
+<div class="ans"><div><h3>How much of our electricity still comes from coal?</h3><b>81%</b><p>Down from 93% in 2000. Most of the drop came after 2010.</p></div><div class="plot" id="c-coal"></div></div>
+<div class="ans"><div><h3>How fast have solar and wind grown?</h3><b>13%</b><p>Together they went from almost nothing in 2013 to 13% of the total in 2025. The chart shows terawatt-hours (TWh) a year.</p></div><div class="plot" id="c-green"></div></div>
+<div class="ans"><div><h3>Is each person using more electricity, or less?</h3><b>29% less</b><p>Demand per person peaked at 5,152 kWh in 2007 and was 3,658 kWh in 2025.</p></div><div class="plot" id="c-person"></div><details class="wide"><summary>See the Python</summary><pre tabindex="0"><code>person = power["electricity_demand_per_capita"]
+peak = person.idxmax()
+change = 100 * (person[2025] / person[peak] - 1)
+
+# Peak: 5152 kWh in 2007. In 2025: 3658 kWh, a change of -29%.</code></pre></details></div></section>
+<section class="tint"><div class="sec in duo"><div><h2>What it means</h2><p>Total demand fell 9% between 2007 and 2025 while the population grew 28%. Coal still carries the system, so the shift to solar and wind is real but far from finished.</p><p class="note">The data shows what changed, not why. Load shedding, prices, efficiency and slower industry could all play a part.</p></div><div><h2>What I would do next</h2><ul class="rec"><li>Add load shedding hours, to compare them with the fall in demand</li><li>Use hourly data to study the evening peak, which yearly totals hide</li><li>Compare South Africa with similar countries</li></ul></div></div></section>
+</div>
+
+<div data-page="contact" hidden>
+<section class="pg"><div class="in"><h1>Let’s talk</h1><p>If you have a role, a project or a question about my work, I would be glad to hear from you.</p></div></section>
+<section class="sec in duo"><div><h2>Email</h2><p style="font-size:18px;margin:10px 0 18px;overflow-wrap:anywhere"><a href="mailto:hlawulekanirikhotso@gmail.com">hlawulekanirikhotso@gmail.com</a></p><button class="btn" id="copymail">Copy email address</button></div>
+<div><h2>Location</h2><p style="font-size:18px;margin-top:10px">Johannesburg, South Africa</p></div></section>
+</div>
+
+<section class="call" id="call"><div class="sec in"><h2>Need someone who can handle the database and the analysis?</h2><p>I am happy to walk you through any of these projects.</p><div class="go2"><a class="btn go" href="#contact">Get in touch</a><a class="btn" href="#projects">See all projects</a></div></div></section>
+</main>
+
+<style>
+footer .in{display:flex;flex-wrap:wrap;gap:6px 32px;padding-block:26px;font-size:15px}footer span{margin-right:auto}footer a{overflow-wrap:anywhere}
+</style>
+<footer><div class="in"><span>Hlawulekani Rikhotso, Johannesburg</span><a href="mailto:hlawulekanirikhotso@gmail.com">hlawulekanirikhotso@gmail.com</a></div></footer>
+
+<script src="data.js"></script>
+<script>{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+
+/* pages: #projects and #tools are the home page, scrolled to that section */
+const pages=[...document.querySelectorAll('[data-page]')];
+const jump={projects:'s-projects',tools:'s-tools'};
+function show(){
+  const want=location.hash.slice(1),name=want in jump?'home':pages.some(p=>p.dataset.page===want)?want:'home';
+  pages.forEach(p=>p.hidden=p.dataset.page!==name);
+  $('call').hidden=name==='contact';
+  const nav=want==='tools'?'tools':want==='projects'||['freight','rand','electricity'].includes(name)?'projects':name;
+  document.querySelectorAll('.bar [data-n]').forEach(a=>a.dataset.n===nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(want in jump)$(jump[want]).scrollIntoView();else scrollTo(0,0);
+}
+addEventListener('hashchange',show);
+document.querySelectorAll('a[href="#projects"],a[href="#tools"]').forEach(a=>a.addEventListener('click',()=>{if(location.hash===a.hash)show()}));
+
+function copy(button,text){
+  const old=button.textContent,done=t=>{button.textContent=t;setTimeout(()=>button.textContent=old,1800)};
+  try{navigator.clipboard.writeText(text).then(()=>done('Copied'),()=>done('Could not copy'))}catch{done('Could not copy')}
+}
+$('copymail').onclick=e=>copy(e.currentTarget,'hlawulekanirikhotso@gmail.com');
+
+/* charts */
+function bars(id,rows){const top=Math.max(...rows.map(r=>r[1]));$(id).innerHTML=rows.map(([a,b])=>`<li><span>${esc(a)}</span><i style="--w:${b/top}">${b}%</i></li>`).join('')}
+const month=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{month:'short',year:'numeric'});
+function line(id,x0,series,o){
+  const box=$(id),n=x0.length,H=260,L=o.left??50,R=o.right??30,T=26,B=28;
+  box.innerHTML=`<svg role="img" aria-label="${o.label}"></svg><div class="tip"></div>`;
+  const svg=box.firstChild,tip=box.lastChild,y=v=>T+(H-T-B)*(1-(v-o.min)/(o.max-o.min));
+  let x;
+  function draw(){
+    const W=svg.clientWidth;if(!W)return;
+    x=i=>L+(W-L-R)*i/(n-1);
+    let s='';
+    for(let v=o.min;v<=o.max+1e-9;v+=o.step)s+=`<path d="M${L} ${y(v)}H${W-R}" stroke="var(--grid)"/><text x="${L-8}" y="${y(v)+5}" text-anchor="end">${o.axis(v)}</text>`;
+    x0.forEach((d,i)=>{const t=o.tick(d);if(t)s+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${t}</text>`});
+    for(const q of series){
+      s+=`<path d="M${q.data.map((v,i)=>x(i)+' '+y(v)).join('L')}" fill="none" stroke="${q.color}" stroke-width="2" stroke-linejoin="round"/>`;
+      for(const [i,dy,t] of q.marks)s+=`<circle cx="${x(i)}" cy="${y(q.data[i])}" r="4.5" fill="${q.color}" stroke="var(--bg)" stroke-width="2"/><text class="big" x="${i===n-1?W-2:x(i)}" y="${y(q.data[i])+dy}" text-anchor="${i===n-1?'end':i?'middle':'start'}">${t??o.fmt(q.data[i])}</text>`;
+    }
+    svg.innerHTML=s+'<path class="cur" stroke="var(--soft)" visibility="hidden"/>';
+  }
+  svg.addEventListener('pointermove',e=>{
+    const W=svg.clientWidth,i=Math.max(0,Math.min(n-1,Math.round((e.clientX-svg.getBoundingClientRect().left-L)/(W-L-R)*(n-1)))),c=svg.querySelector('.cur');
+    c.setAttribute('d',`M${x(i)} ${T}V${H-B}`);c.setAttribute('visibility','visible');
+    tip.textContent=o.name(x0[i])+': '+series.map(q=>(q.name?q.name+' ':'')+o.fmt(q.data[i])).join(', ');
+    tip.style.visibility='visible';tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,x(i)-tip.offsetWidth/2))+'px';
+  });
+  svg.addEventListener('pointerleave',()=>{tip.style.visibility='hidden';svg.querySelector('.cur')?.setAttribute('visibility','hidden')});
+  const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+const D=window.DATA,col=(t,c)=>{const i=D[t].cols.indexOf(c);return D[t].rows.map(r=>r[i])};
+const route=col('routes','destination');
+bars('b-margin',route.map((r,i)=>[r,col('routes','margin_pct')[i]]));
+bars('b-late',route.map((r,i)=>[r,col('routes','late_pct')[i]]));
+const months=col('rand_monthly','month'),avg=col('rand_monthly','average_rate'),from=months.indexOf('2024-01-01'),last=avg.length-1;
+const zar=v=>'R'+v.toFixed(2);
+line('c-long',months,[{data:avg,color:'var(--line)',marks:[[last,-38]]}],{min:0,max:25,step:5,axis:v=>'R'+v,fmt:zar,name:month,tick:d=>/^\d\d[0-9]0-01-01/.test(d)&&d>'1981'?d.slice(0,4):'',label:'Line chart of the rand per US dollar from 1980 to 2026. The dollar rose from under R1 to R17.57.'});
+line('c-rand',months.slice(from),[{data:avg.slice(from),color:'var(--line)',marks:[[last-from-10,24],[last-from,-14]]}],{min:15,max:20,step:1,axis:v=>'R'+v,fmt:zar,name:month,tick:d=>/-01-01$/.test(d)?d.slice(0,4):'',label:'Line chart of the monthly average rand per dollar from January 2024 to December 2026, falling to 15.99 in February 2026 and rising to 17.57 in December 2026.'});
+const years=col('power','year'),five=y=>y%5?'':y;
+line('c-person',years,[{data:col('power','electricity_demand_per_capita'),color:'var(--line)',marks:[[7,-14],[25,-14]]}],{min:0,max:6000,step:2000,axis:v=>v.toLocaleString('en-US'),fmt:v=>Math.round(v).toLocaleString('en-US'),name:y=>y,tick:five,label:'Line chart of electricity demand per person, from a peak of 5,152 kWh in 2007 to 3,658 kWh in 2025.'});
+const coal=col('power','coal_electricity').map((v,i)=>100*v/col('power','electricity_generation')[i]);
+line('c-coal',years,[{data:coal,color:'var(--line)',marks:[[0,24],[25,-14]]}],{min:0,max:100,step:25,axis:v=>v+'%',fmt:v=>v.toFixed(0)+'%',name:y=>y,tick:five,label:'Line chart of the share of electricity from coal, from 93 percent in 2000 to 81 percent in 2025.'});
+line('c-green',years,[{name:'Solar',data:col('power','solar_electricity'),color:'var(--two)',marks:[[25,-14,'Solar 19.5']]},{name:'Wind',data:col('power','wind_electricity'),color:'var(--line)',marks:[[25,44,'Wind 11.3']]}],{min:0,max:25,step:5,left:32,axis:v=>v,fmt:v=>v.toFixed(1),name:y=>y,tick:five,label:'Line chart of solar and wind electricity. In 2025 solar reached 19.5 TWh and wind 11.3 TWh.'});
+
+/* data tables */
+const slash=v=>/\//.test(v),messy={destination:v=>!route.includes(v),customer_id:v=>v==='C99',weight:v=>/kg|-/.test(v),pickup_date:slash,promised_date:slash,delivered_date:slash};
+function explorer(id,tabs){
+  const box=$(id),size=12;let tab=0,page=0,found=[];
+  box.innerHTML=`<div class="ctl"><div class="tabs" role="group" aria-label="Choose a table"${tabs.length<2?' style="border:0"':''}>${tabs.length<2?'':tabs.map((t,i)=>`<button data-i="${i}">${t.name}</button>`).join('')}</div><input id="${id}-q" type="search" placeholder="Search this table" aria-label="Search this table"><button class="btn cp">Copy as CSV</button></div><p class="note"></p><div class="scroll" tabindex="0"><table><thead></thead><tbody></tbody></table></div><div class="pager"><span aria-live="polite"></span><button class="btn pv">Previous</button><button class="btn nx">Next</button></div>`;
+  const q=s=>box.querySelector(s),input=q('input');
+  function draw(){
+    const t=tabs[tab],{cols,rows}=D[t.key],s=input.value.trim().toLowerCase();
+    found=s?rows.filter(r=>r.some(v=>String(v??'').toLowerCase().includes(s))):rows;
+    const max=Math.max(0,Math.ceil(found.length/size)-1);page=Math.min(page,max);
+    const num=cols.map((c,i)=>typeof rows[0][i]==='number'?' class="n"':'');
+    q('thead').innerHTML='<tr>'+cols.map((c,i)=>`<th${num[i]}>${esc(c)}</th>`).join('')+'</tr>';
+    q('tbody').innerHTML=found.slice(page*size,page*size+size).map(r=>'<tr>'+r.map((v,i)=>{const h=esc(typeof v==='number'&&cols[i]!=='year'?v.toLocaleString('en-US',{maximumFractionDigits:4}):v);return `<td${num[i]}>${t.raw&&messy[cols[i]]?.(v)?`<mark>${h}</mark>`:h}</td>`}).join('')+'</tr>').join('')||`<tr><td colspan="${cols.length}">No rows match that search.</td></tr>`;
+    q('.note').textContent=t.note;
+    q('.pager span').textContent=found.length?`Rows ${page*size+1} to ${Math.min(found.length,page*size+size)} of ${found.length.toLocaleString('en-US')}`:'0 rows';
+    q('.pv').disabled=page===0;q('.nx').disabled=page===max;
+    box.querySelectorAll('.tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',i===tab));
+  }
+  q('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=+b.dataset.i;page=0;input.value='';draw()}};
+  input.oninput=()=>{page=0;draw()};
+  q('.pv').onclick=()=>{page--;draw()};q('.nx').onclick=()=>{page++;draw()};
+  q('.cp').onclick=e=>copy(e.currentTarget,[D[tabs[tab].key].cols,...found].map(r=>r.map(v=>/[",\n]/.test(v??'')?`"${String(v).replace(/"/g,'""')}"`:v??'').join(',')).join('\n'));
+  draw();
+}
+explorer('d-freight',[
+  {name:'Raw',key:'raw',raw:1,note:'The shipment file as it arrived. Highlighted cells are what the pipeline fixes or rejects. Sample data.'},
+  {name:'Clean',key:'clean',note:'The same shipments after cleaning, with profit and lateness worked out. Sample data.'},
+  {name:'Rejected',key:'rejected',note:'Rows set aside, with the reason. Sample data.'},
+  {name:'Route report',key:'routes',note:'The final table, one row per route. Amounts are in rand. Sample data.'}]);
+explorer('d-rand',[
+  {name:'Monthly',key:'rand_monthly',note:'The final table: every month since January 1980.'},
+  {name:'Daily, 2026',key:'rand_daily',note:'The daily rates for 2026. The project itself holds every day since 1980.'}]);
+explorer('d-power',[{name:'Yearly figures',key:'power',note:'The full table I analysed: South Africa, 2000 to 2025. Electricity columns are in TWh, and demand per person is in kWh.'}]);
+show();
+}</script>
+</body>
+</html>
